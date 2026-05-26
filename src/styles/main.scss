@@ -1,0 +1,241 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+#app {
+  height: 100%;
+}
+
+.page-container {
+  background: #fff;
+  border-radius: 4px;
+  padding: 16px;
+  min-height: calc(100vh - 120px);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ebeef5;
+
+  .page-title {
+    font-size: 18px;
+    font-weight: 500;
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  padding: 20px;
+  color: #fff;
+
+  &.success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  }
+
+  &.warning {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  }
+
+  &.info {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  }
+
+  .stat-label {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: bold;
+  }
+
+  .stat-desc {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-top: 8px;
+  }
+}
+
+.table-container {
+  background: #fff;
+  border-radius: 4px;
+  padding: 16px;
+}
+
+.tag-group {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.crash-signature {
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 12px;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.severity-badge {
+  &.critical {
+    background-color: #F56C6C !important;
+    border-color: #F56C6C !important;
+  }
+  &.high {
+    background-color: #E6A23C !important;
+    border-color: #E6A23C !important;
+  }
+  &.medium {
+    background-color: #409EFF !important;
+    border-color: #409EFF !important;
+  }
+  &.low {
+    background-color: #909399 !important;
+    border-color: #909399 !important;
+  }
+}
+
+.priority-badge {
+  &.P0 {
+    background-color: #F56C6C !important;
+    border-color: #F56C6C !important;
+  }
+  &.P1 {
+    background-color: #E6A23C !important;
+    border-color: #E6A23C !important;
+  }
+  &.P2 {
+    background-color: #409EFF !important;
+    border-color: #409EFF !important;
+  }
+  &.P3 {
+    background-color: #909399 !important;
+    border-color: #909399 !important;
+  }
+}
+
+.stability-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .score-ring {
+    width: 60px;
+    height: 60px;
+    position: relative;
+  }
+
+  .score-value {
+    font-size: 18px;
+    font-weight: bold;
+  }
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ebeef5;
+  }
+
+  th {
+    background: #f5f7fa;
+    font-weight: 500;
+  }
+
+  .device-name {
+    text-align: left;
+    font-weight: 500;
+  }
+
+  .crash-count {
+    font-weight: bold;
+    &.high {
+      color: #F56C6C;
+    }
+    &.medium {
+      color: #E6A23C;
+    }
+    &.low {
+      color: #67C23A;
+    }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #909399;
+}
+
+.action-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.dialog-form {
+  .el-form-item {
+    margin-bottom: 16px;
+  }
+}
+
+.repro-steps {
+  counter-reset: step;
+  padding-left: 0;
+
+  .step-item {
+    position: relative;
+    padding-left: 36px;
+    margin-bottom: 16px;
+    list-style: none;
+
+    &::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      background: #409EFF;
+      color: #fff;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 24px;
+      font-size: 12px;
+    }
+  }
+}
